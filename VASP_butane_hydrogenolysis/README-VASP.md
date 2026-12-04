@@ -22,13 +22,12 @@ The VASP implementation consists of five Python components:
 
 All machine learning models and covariance formulations are located in **`gpr_model.py`**:
 
-### A. Derivative Covariance Kernels (Section 2)
-The framework models the potential gradient observations $\mathbf{y} = \nabla A(\mathbf{x})$ directly using analytic derivative kernels:
-
 1. **Mixed Non-Periodic $\times$ Periodic Space (e.g., Distance $\times$ Dihedral)**:
    - **Class**: `RBFxPeriodicDerivativeKernel2D`
    - **Base Latent Potential Kernel**:
-     $$k(\mathbf{x}_1, \mathbf{x}_2) = \exp\left(-\frac{1}{2}\frac{(R_1 - R_2)^2}{\ell_R^2}\right) \exp\left(-2\frac{\sin^2\left(\frac{\phi_1 - \phi_2}{2}\right)}{\ell_\phi^2}\right)$$
+
+$$k(\mathbf{x}_1, \mathbf{x}_2) = \exp\left(-\frac{1}{2}\frac{(R_1 - R_2)^2}{\ell_R^2}\right) \exp\left(-2\frac{\sin^2\left(\frac{\phi_1 - \phi_2}{2}\right)}{\ell_\phi^2}\right)$$
+
    - Evaluates the analytic second mixed derivatives $\text{Cov}\left(\frac{\partial A}{\partial x_a}, \frac{\partial A}{\partial x_b}\right)$ with periodic wrapping strictly maintained on $[-\pi, \pi)$.
 
 2. **Full Non-Periodic Space (e.g., Distance $\times$ Radius of Gyration)**:
@@ -52,7 +51,7 @@ Free energy profiles are reconstructed via `reconstruct_energy_from_forces()` wi
 
 ### D. Active Exploration Bias (Section 6)
 - **Function**: `_compute_exploration_push_2d()`
-- Evaluates total model uncertainty across the CV grid, selects the maximal-variance coordinate $(\xi_1^*, \xi_2^*)$, and constructs a harmonic restraint field scaled dynamically by simulation step and phase-space coverage.
+- Evaluates total model uncertainty across the CV grid, selects the maximal-variance coordinate $(\xi_1, \xi_2)$, and constructs a harmonic restraint field scaled dynamically by simulation step and phase-space coverage.
 
 ---
 
