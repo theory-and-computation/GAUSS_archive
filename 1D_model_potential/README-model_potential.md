@@ -13,21 +13,23 @@ Goal of using double Gaussian well potentials with Langevin dynamics: To recover
 | `gaussian_potential.py`| Model potential — Reference for the double-Gaussian wells (used by `main.py` and by the analytic reference) |
 
 ## Flow
-main()
-└─ setup_output_dir, reset_timing_log, plot_potential
-└─ init_log() Logger + step-0 state (x0, Maxwell–Boltzmann v0)
-└─ run_sim() while step < total_steps
-└─ Langevin_int1D (or int2D) position/velocity update, periodic wrap
-├─ ABF sample: dW_p/dt (3-pt backward difference) → bin accumulators
-│ (Logger.xfsum_abf → xmf_array_abf = bin-mean force)
-├─ every interval steps → gp_model1D_simple(log)
-│ ├─ damp bin means by min(1, count/100)
-│ ├─ train DerivativeGPModel1D (300 Adam steps, MLL)
-│ ├─ predict on full grid; reconstruct A(x) via
-│ │ reconstruct_A_from_gp_mean_1D (K_dd / Kstar / K_ff)
-│ └─ write data_summary{i}.txt, hp.txt, noise.txt, plot
-└─ bias force = likelihood(model(x)).mean → F_total = F_potential − F_bias
 
+```text
+main()
+├─ setup_output_dir, reset_timing_log, plot_potential
+├─ init_log() Logger + step-0 state (x0, Maxwell–Boltzmann v0)
+└─ run_sim() while step < total_steps
+   └─ Langevin_int1D (or int2D) position/velocity update, periodic wrap
+      ├─ ABF sample: dW_p/dt (3-pt backward difference) → bin accumulators
+      │  └─ Logger.xfsum_abf → xmf_array_abf = bin-mean force
+      ├─ every interval steps → gp_model1D_simple(log)
+      │  ├─ damp bin means by min(1, count/100)
+      │  ├─ train DerivativeGPModel1D (300 Adam steps, MLL)
+      │  ├─ predict on full grid; reconstruct A(x) via
+      │  │  └─ reconstruct_A_from_gp_mean_1D (K_dd / Kstar / K_ff)
+      │  └─ write data_summary{i}.txt, hp.txt, noise.txt, plot
+      └─ bias force = likelihood(model(x)).mean → F_total = F_potential − F_bias
+```
 
 ## Kernel (prior over the force) — `gpr_model.py`
 
