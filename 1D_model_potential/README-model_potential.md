@@ -10,7 +10,7 @@ Goal of using double Gaussian well potentials with Langevin dynamics: To recover
 | `main.py`              | Driver: `SimConfig` (all tunables), Langevin integrators (1D/2D), main loop, output setup |
 | `logger.py`            | `Logger`: circular trajectory buffers (last 3 steps), ABF bin accumulators, per-bin force blocks, storage of the trained GP |
 | `gpr_model.py`         | **The GP itself**: force-kernel model, training loop, free-energy reconstruction, diagnostics/plots |
-| `gaussian_potential.py`| Model potential — single source of truth for the double-Gaussian wells (used by `main.py` and by the analytic reference) |
+| `gaussian_potential.py`| Model potential — Reference for the double-Gaussian wells (used by `main.py` and by the analytic reference) |
 
 ## Flow
 main()
