@@ -4,7 +4,9 @@ This repository contains scripts and examples for the **Gaussian Adaptive Uncert
 
 ## GAUSS framework schematic
 
-![Schematic of the GAUSS framework](GAUSS_schematic.png)
+<p align="center">
+  <img src="GAUSS_schematic.png" alt="Schematic of the GAUSS framework" width="600">
+</p>
 
 Collective variables, $\boldsymbol{\xi}$, are used to sample local thermodynamic forces (a). These forces train a Gaussian process ($\mathrm{GP}$), which jointly infers the free energy, $A(\boldsymbol{\xi})$, its associated bias forces, and the posterior variance, $\Sigma_A^2(\boldsymbol{\xi})$ (b). When the posterior variance is high, GAUSS applies an additional exploratory bias (c) to accelerate sampling; sampling continues until convergence (d).
 
