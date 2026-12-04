@@ -36,7 +36,14 @@ main()
 The force prior and its use in reconstructing the free-energy posterior are defined by these functions:
 
 - `DerivativeGPModel1D.__init__` builds an RBF base kernel with lengthscale constrained to [0.02, 2.0], wrapped in a Scale kernel. The learned hyperparameters are the lengthscale (ell) and output scale (σ²).
-- `DerivativeGPModel1D.forward` evaluates the closed-form force kernel, `K_f(d) = σ²(1/ell² − d²/ell⁴)exp(−d²/2ell²) = Cov[dA/dx, dA/dx′]`.
+- `DerivativeGPModel1D.forward` evaluates the closed-form force kernel:
+
+  $$
+  K_f(d) = \sigma^2\left(\frac{1}{\ell^2} - \frac{d^2}{\ell^4}\right)
+  \exp\left(-\frac{d^2}{2\ell^2}\right)
+  = \operatorname{Cov}\left[\frac{dA}{dx}, \frac{dA}{dx'}\right].
+  $$
+
 - `reconstruct_A_from_gp_mean_1D` builds the analytic `K_dd`, `Kstar`, and `K_ff` matrices used to integrate the force posterior back into the free-energy posterior.
 
 ## Noise model (observation model for the forces) — `gpr_model.py`
